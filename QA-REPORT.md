@@ -551,3 +551,68 @@ Physics Chapter 2 is implemented to the approved plan: seven lessons, 22 purpose
   - The live page renders all 22 lesson visuals.
   - Page-level overflow is 0 at 1280 px and 360 px.
   - No console, page or failed-request errors were recorded during the live check.
+
+---
+
+## C. Physics 10 Electro-magnetism — right-hand thumb rule figure
+
+**Date:** 11 December 2026
+
+The `10.3 Right hand thumb rule` illustration on `chapter-physics-10.html` was rebuilt. The old inline SVG showed an ambiguous mitten-like hand, two leader labels that ended in empty space, and a top-view arrow drawn clockwise while captioned "anticlockwise". It was replaced with:
+
+- A Sculta-rendered 3D figure (`public/img/right-hand-grip-rule.png`): a stylised right hand gripping the wire, thumb up along the orange current arrow, four fingers curling anticlockwise, and two blue field rings with direction arrows. The hand is deliberately a teaching model, not an anatomical drawing.
+- A dark-theme plate (`public/img/right-hand-grip-rule-dark.png`) with a light wire so it stays legible; the two plates switch on `html[data-theme]`, and print always uses the light plate.
+- A corrected top-view inset: current out of the page, field arrow anticlockwise, plus a legend mapping thumb → current and curled fingers → field.
+
+### C1. Verification
+
+| Check | Result |
+|---|---|
+| `npm run build` | Pass; `dist/` has 11 HTML files and both figure plates |
+| `npm run test:e2e` | 81/81 pass |
+| `npm run validate:questions` | All nine exports valid |
+| Production preview at 1434 px | Image loads, no page-level overflow, no console errors or failed requests |
+| Production preview at 390 px (emulated) | Stacks image above top view, no page-level overflow (`scrollWidth` 390) |
+| Light and dark themes | Exactly one plate displays in each theme |
+| Print CSS | Light plate forced, dark plate hidden (not printed/PDF-tested) |
+
+### C2. Not verified
+
+1. Firefox and Safari.
+2. Screen-reader output (NVDA, JAWS, VoiceOver) or an axe pass.
+3. A real print or PDF export of the rebuilt figure.
+
+---
+
+## D. Physics 10 Electro-magnetism — interactive electric bell
+
+**Date:** 11 December 2026
+
+The `10.10 The electric bell` card was static: its self-interrupting cycle was a fixed SVG, and the CSS ring animation classes were switched off by the global `.art * { animation: none }` rule. It is now an interactive 3D scene (`data-scene="bell"`), built with the same three.js helpers as the other seven scenes.
+
+- **Ring the bell** starts the make → pull → strike → break → spring-return cycle; **Stop** resets it to the closed-contact state.
+- **Step** advances one stage at a time and snaps the scene, so the state can be read without motion.
+- The armature swings about its top pivot, the hammer strikes the gong rim, the gong shakes and shows expanding sound rings, the contact screw spark flashes at the break, the coils and soft-iron core glow while current flows, and current dots travel along both coil helices.
+- A live status line under the scene names the current stage; it is an `aria-live="polite"` region.
+- The existing SVG remains as the no-WebGL / reduced-motion fallback, with a plain ring/strike animation driven by the same two buttons.
+- The page's "interactive 3D scenes" count was updated from 7 to 8 in the meta description and hero.
+
+### D1. Verification
+
+| Check | Result |
+|---|---|
+| `npm run build` | Pass; 11 HTML files in `dist/` |
+| `npm run test:e2e` | 81/81 pass |
+| `npm run validate:questions` | All nine exports valid |
+| Ring / Stop / Step | Button state, button label and status text all update; Stop returns to phase 0 |
+| Full cycle | Status advances through all four stages at 1434 px |
+| Dark theme | Scene, labels and controls legible |
+| 360 px emulated | Scene and controls fit; no page-level horizontal overflow (`scrollWidth` 360) |
+| Console | No errors or warnings |
+| Fallback | `.is-3d` removed: SVG is visible and `is-ringing` drives the arm animation |
+
+### D2. Not verified
+
+1. Firefox and Safari.
+2. Screen-reader announcements of the rapidly changing live status.
+3. A real touch-drag rotation on a physical device.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Electro-magnetism | ICSE Class 10 Physics | Interactive Science</title>
-<meta name="description" content="ICSE Class 10 Physics Chapter 10 Electro-magnetism: 18 sections, 7 interactive 3D scenes, ELI5 explanations, exam prep, flashcards and self-tests.">
+<meta name="description" content="ICSE Class 10 Physics Chapter 10 Electro-magnetism: 18 sections, 8 interactive 3D scenes, ELI5 explanations, exam prep, flashcards and self-tests.">
 <meta name="theme-color" content="#093f3f">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <script>
@@ -347,6 +347,32 @@ svg.art{display:block;width:100%;height:auto}
 .art *, .art *::before, .art *::after, .hero-vis svg * { animation: none !important; }
 .viz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line-2);font-size:.8rem;color:var(--ink-2)}
 .viz-foot .note{max-width:62ch}
+.rhr-foot{max-width:62ch}
+.rhr-body{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 34px;padding:16px 18px}
+.rhr-render{flex:0 0 auto;margin:0;background:#f6f8fb;border:1px solid var(--line);border-radius:10px;overflow:hidden;line-height:0}
+.rhr-render img{display:block;width:auto;height:540px;max-width:100%}
+.rhr-render .rhr-img-dark{display:none}
+html[data-theme="dark"] .rhr-render .rhr-img-light{display:none}
+html[data-theme="dark"] .rhr-render .rhr-img-dark{display:block}
+html[data-theme="dark"] .rhr-render{background:#10201e}
+.rhr-side{flex:1 1 250px;max-width:330px;display:grid;gap:16px;align-content:center}
+.rhr-topview{background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px 12px}
+.rhr-topview svg{display:block;width:100%;max-width:210px;height:auto;margin:0 auto}
+.rhr-tv-title{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;fill:var(--ink-3)}
+.rhr-tv-note{margin:6px 0 0;font-size:.75rem;line-height:1.5;color:var(--ink-3);text-align:center}
+.rhr-legend{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.83rem;line-height:1.45;color:var(--ink-2)}
+.rhr-legend li{display:flex;align-items:flex-start;gap:9px}
+.rhr-legend b{color:var(--ink)}
+.rhr-sw{flex:none;width:11px;height:11px;margin-top:3px;border-radius:3px;border:1px solid rgba(0,0,0,.18)}
+.rhr-sw-cur{background:#c0600f}
+.rhr-sw-field{background:#1e6fb8}
+.rhr-sw-hand{background:#d7a97e}
+@media(max-width:700px){
+  .rhr-body{padding:12px 12px 16px}
+  .rhr-render{width:100%}
+  .rhr-render img{height:auto;width:min(100%,320px);margin:0 auto}
+  .rhr-side{max-width:none}
+}
 .controls{display:flex;gap:6px;flex-wrap:wrap}
 button.ctl{
   font-family:var(--body);font-size:.78rem;font-weight:600;min-height:36px;padding:0 12px;
@@ -596,6 +622,11 @@ footer{border-top:1px solid var(--line);background:var(--surface-2)}
 @keyframes bellSound{0%,36%{opacity:0}42%{opacity:.9}62%,100%{opacity:0}}
 .bell-flow{animation:bellFlow 3.6s steps(1) infinite}
 @keyframes bellFlow{0%,36%{opacity:1}40%,66%{opacity:.12}70%,100%{opacity:1}}
+#bellViz .bell-arm{transform-box:view-box;transform-origin:430px 180px}
+svg.art.is-ringing .bell-arm{animation:bellRinger 1.25s cubic-bezier(.4,0,.2,1) infinite!important}
+svg.art.is-struck .bell-arm{animation:bellStrike .55s cubic-bezier(.4,0,.2,1) 1!important}
+@keyframes bellRinger{0%,30%{transform:rotate(0)}42%,56%{transform:rotate(-7deg)}68%,100%{transform:rotate(0)}}
+@keyframes bellStrike{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(-7deg)}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -604,6 +635,8 @@ footer{border-top:1px solid var(--line);background:var(--surface-2)}
 @media print{
   .three-mount{display:none!important}
   .three-body.is-3d > svg.art{visibility:visible!important}
+  .rhr-img-dark{display:none!important}
+  .rhr-img-light{display:block!important}
   .topbar,.side,.hero-bg,.hero-vis,.controls,#toTop,.deck-actions,.quiz-foot{display:none!important}
   body{background:#fff;color:#000;font-size:11pt}
   .shell{display:block;max-width:none;padding:0}
@@ -699,7 +732,7 @@ h1{font-size:clamp(2.2rem,4.8vw,3.9rem);letter-spacing:-.03em}
       <p class="hero-sub">Electricity makes magnetism. Magnetism pushes electricity. Motion between the two makes electricity again. Three links — every device in this chapter is built from one of them.</p>
       <p class="hero-q">Why does a current-carrying wire turn a compass — and why does moving a magnet make a current?</p>
       <div class="hero-meta">
-        <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5"/></svg>7 interactive 3D scenes</span>
+        <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5"/></svg>8 interactive 3D scenes</span>
         <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 16l6-10 6 10"/></svg>Plain-English first</span>
         <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Self-tests &amp; flashcards</span>
       </div>
@@ -1114,43 +1147,33 @@ h1{font-size:clamp(2.2rem,4.8vw,3.9rem);letter-spacing:-.03em}
 
     <figure class="viz">
       <div class="viz-top"><span class="cap">The rule you can perform with your own hand</span><span class="hint">Current up → field anticlockwise (seen from above)</span></div>
-      <div class="viz-body">
-        <svg class="art" viewBox="0 0 800 420" role="img" aria-label="Right hand thumb rule: thumb points up along the current, fingers curl in the direction of the circular magnetic field">
-          <line x1="470" y1="40" x2="470" y2="382" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
-          <path d="M470 58v62" stroke="var(--cur)" stroke-width="4" marker-end="url(#oerRed)"/>
-          <text x="488" y="64" fill="var(--cur)" font-size="11">CURRENT ↑</text>
-
-          <g class="spin" style="transform-origin:470px 104px">
-            <ellipse cx="470" cy="104" rx="74" ry="22" fill="none" stroke="var(--field)" stroke-width="2"/>
-            <path d="M540 98l6 10-12 1z" fill="var(--field)"/>
-          </g>
-          <g class="spin" style="transform-origin:470px 392px;animation-duration:7s">
-            <ellipse cx="470" cy="392" rx="74" ry="16" fill="none" stroke="var(--field)" stroke-width="2" opacity=".8"/>
-          </g>
-
-          <path d="M366 322h72v46c0 10-8 14-20 14h-34c-12 0-18-4-18-14z" fill="var(--surface-2)" stroke="var(--ink-2)" stroke-width="2"/>
-          <path d="M358 208c-14 40-14 92 0 122 20 20 58 20 78 0 12-32 12-90 0-122-20-18-58-18-78 0z" fill="var(--surface-2)" stroke="var(--ink-2)" stroke-width="2"/>
-          <g fill="none" stroke="var(--ink-2)" stroke-width="16" stroke-linecap="round">
-            <path d="M404 216c38-10 88-10 114 2"/>
-            <path d="M402 244c38-10 90-10 116 2"/>
-            <path d="M402 272c38-10 88-10 112 2"/>
-            <path d="M404 300c36-9 80-9 104 2"/>
-          </g>
-          <path d="M446 216c-12-30-6-64 12-92" fill="none" stroke="var(--ink-2)" stroke-width="24" stroke-linecap="round"/>
-
-          <text x="348" y="164" text-anchor="end" class="txs">THUMB → CURRENT</text>
-          <text x="348" y="260" text-anchor="end" class="txs">FINGERS → FIELD</text>
-
-          <g transform="translate(150,150)">
-            <circle r="52" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
-            <circle r="6" fill="var(--ink)"/>
-            <path d="M-30 -6a32 32 0 0 1 56 -10" fill="none" stroke="var(--field)" stroke-width="2.4" marker-end="url(#sBlue)"/>
-            <text y="-64" text-anchor="middle" class="txs">TOP VIEW</text>
-            <text y="78" text-anchor="middle" class="txs">ANTICLOCKWISE</text>
-          </g>
-          <path d="M212 178q70 20 152 6" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 4"/>
-        </svg>
+      <div class="viz-body rhr-body">
+        <div class="rhr-render">
+          <img class="rhr-img-light" src="./img/right-hand-grip-rule.png" width="640" height="1280" decoding="async"
+               alt="Right hand gripping a vertical wire: the thumb points up along the orange current arrow, the four fingers curl around the wire, and two blue rings show the circular magnetic field.">
+          <img class="rhr-img-dark" src="./img/right-hand-grip-rule-dark.png" width="640" height="1280" decoding="async" alt="">
+        </div>
+        <div class="rhr-side">
+          <div class="rhr-topview">
+            <svg viewBox="0 0 220 200" role="img" aria-label="Top view: the current comes out of the page at the centre and the magnetic field circles anticlockwise.">
+              <defs><marker id="rhrFieldArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--field)"/></marker></defs>
+              <text x="110" y="18" text-anchor="middle" class="rhr-tv-title">TOP VIEW</text>
+              <circle cx="110" cy="104" r="56" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 5"/>
+              <path d="M54 104A56 56 0 1 0 110 48" fill="none" stroke="var(--field)" stroke-width="2.4" marker-end="url(#rhrFieldArrow)"/>
+              <circle cx="110" cy="104" r="13" fill="none" stroke="var(--cur)" stroke-width="1.4" opacity=".55"/>
+              <circle cx="110" cy="104" r="5.5" fill="var(--cur)"/>
+              <text x="110" y="188" text-anchor="middle" class="rhr-tv-title">ANTICLOCKWISE</text>
+            </svg>
+            <p class="rhr-tv-note">The dot means the current is coming out of the page towards you.</p>
+          </div>
+          <ul class="rhr-legend">
+            <li><span class="rhr-sw rhr-sw-cur" aria-hidden="true"></span><span><b>Current <i>I</i></b> — straight up the wire, in line with your thumb</span></li>
+            <li><span class="rhr-sw rhr-sw-field" aria-hidden="true"></span><span><b>Field <i>B</i></b> — the blue rings, followed by your curled fingers</span></li>
+            <li><span class="rhr-sw rhr-sw-hand" aria-hidden="true"></span><span><b>Right hand</b> — thumb = current, fingers = field</span></li>
+          </ul>
+        </div>
       </div>
+      <figcaption class="viz-foot"><span class="rhr-foot">Reverse the current and the field reverses too: thumb down, fingers curl clockwise.</span></figcaption>
     </figure>
 
     <div class="cols">
@@ -1492,8 +1515,8 @@ h1{font-size:clamp(2.2rem,4.8vw,3.9rem);letter-spacing:-.03em}
 
     <figure class="viz">
       <div class="viz-top"><span class="cap">Self-interrupting circuit</span><span class="hint">Contact made → pull → strike → break → spring returns</span></div>
-      <div class="viz-body">
-        <svg class="art" viewBox="0 0 800 480" role="img" aria-label="Electric bell schematic: gong, hammer, armature, horseshoe electromagnet, contact screw, spring strip, battery and push">
+      <div class="viz-body three-body" data-scene="bell"><div class="three-mount"></div>
+        <svg class="art" id="bellViz" viewBox="0 0 800 480" role="img" aria-label="Electric bell schematic: gong, hammer, armature, horseshoe electromagnet, contact screw, spring strip, battery and push">
           <defs>
             <marker id="bMot" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto"><path d="M0 0 9 5 0 10z" fill="var(--mot)"/></marker>
             <marker id="bInk" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9z" fill="var(--ink-3)"/></marker>
@@ -1507,11 +1530,13 @@ h1{font-size:clamp(2.2rem,4.8vw,3.9rem);letter-spacing:-.03em}
           <text x="200" y="224" text-anchor="middle" class="txs">GONG G</text>
 
           <!-- hammer + armature -->
-          <line x1="430" y1="182" x2="300" y2="138" stroke="var(--ink-2)" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="296" cy="136" r="11" fill="var(--ink)"/>
+          <g class="bell-arm">
+            <line x1="430" y1="182" x2="300" y2="138" stroke="var(--ink-2)" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="296" cy="136" r="11" fill="var(--ink)"/>
+            <line x1="430" y1="180" x2="430" y2="330" stroke="var(--ink-2)" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="430" cy="330" r="5" fill="var(--ink)"/>
+          </g>
           <text x="330" y="118" class="txs">HAMMER H</text>
-          <line x1="430" y1="180" x2="430" y2="330" stroke="var(--ink-2)" stroke-width="9" stroke-linecap="round"/>
-          <circle cx="430" cy="330" r="5" fill="var(--ink)"/>
           <text x="456" y="208" class="txs">ARMATURE A</text>
           <path d="M452 212h-14" stroke="var(--ink-3)" stroke-width="1.2"/>
           <path d="M418 196h-26" stroke="var(--mot)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#bMot)"/>
@@ -1557,6 +1582,10 @@ h1{font-size:clamp(2.2rem,4.8vw,3.9rem);letter-spacing:-.03em}
           <text x="455" y="468" text-anchor="middle" class="txs">BATTERY</text>
 
           </svg>
+      </div>
+      <div class="viz-foot">
+        <span class="note" id="bellState" aria-live="polite">Contact closed — current flows; the electromagnet is magnetised.</span>
+        <span class="controls"><button class="ctl" id="bellRing" aria-pressed="false">Ring the bell</button><button class="ctl" id="bellStep">Step</button></span>
       </div>
     </figure>
 
@@ -2795,6 +2824,31 @@ h1{font-size:clamp(2.2rem,4.8vw,3.9rem);letter-spacing:-.03em}
   if(mStep) mStep.addEventListener('click',()=>{ stopMotor(); step=(step+1)%4; renderMotor(); });
   if(coil) renderMotor();
 
+  /* ---------- electric bell ---------- */
+  const bRing=$('#bellRing'), bStep=$('#bellStep'), bViz=$('#bellViz'), bState=$('#bellState');
+  if(bRing) bRing.addEventListener('click',()=>{
+    const on=bRing.getAttribute('aria-pressed')!=='true';
+    bRing.setAttribute('aria-pressed',on?'true':'false');
+    bRing.textContent=on?'Stop':'Ring the bell';
+    if(bViz) bViz.classList.toggle('is-ringing',on);
+    if(window.bellApi){
+      window.bellApi.ring(on);
+    }else if(bState){
+      bState.textContent=on
+        ? 'Ringing — the armature keeps making and breaking the circuit.'
+        : 'Contact closed — current flows; the electromagnet is magnetised.';
+    }
+  });
+  if(bStep) bStep.addEventListener('click',()=>{
+    if(bRing){ bRing.setAttribute('aria-pressed','false'); bRing.textContent='Ring the bell'; }
+    if(bViz){
+      bViz.classList.remove('is-ringing');
+      bViz.classList.add('is-struck');
+      setTimeout(()=>bViz.classList.remove('is-struck'),560);
+    }
+    if(window.bellApi) window.bellApi.step();
+  });
+
   /* ---------- transformer ---------- */
   const btnUp=$('#btnUp'), btnDown=$('#btnDown'), txCap=$('#txCaption');
   const moreP=$('#txMoreP'), moreS=$('#txMoreS');
@@ -3253,6 +3307,177 @@ function sceneSolenoid() {
   };
 }
 
+function sceneBell() {
+  return (scene, camera, controls) => {
+    camera.position.set(1.6, 2.5, 8.2);
+    controls.target.set(-.3, .08, 0);
+
+    const coreMat = M(C.core, { metalness: .5, roughness: .42, emissive: C.field, emissiveIntensity: 0 });
+    const coilMat = M(C.cur, { metalness: .6, roughness: .32, emissive: C.cur, emissiveIntensity: 0 });
+    const steel = M(C.ink, { metalness: .7, roughness: .3 });
+
+    /* base */
+    const base = new THREE.Mesh(new THREE.BoxGeometry(7.2, .22, 2.6), M(0x2b3a4a, { metalness: .15, roughness: .8 }));
+    base.position.set(-.25, -1.98, 0); scene.add(base);
+
+    /* gong on its stand */
+    const gong = new THREE.Group();
+    gong.position.set(-3.2, .68, -.35);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(.85, .85, .12, 56), M(0xe0b066, { metalness: .35, roughness: .45 }));
+    disc.rotation.x = Math.PI / 2; gong.add(disc);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(.85, .03, 8, 64), M(0xb8893d, { metalness: .45, roughness: .4 }));
+    gong.add(rim);
+    scene.add(gong);
+
+    const stand = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, 2.6, 12), steel);
+    stand.position.set(-3.2, -.7, -.72); scene.add(stand);
+
+    /* horseshoe electromagnet */
+    const coilPaths = [];
+    [.5, 1.42].forEach(y => {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, 1.08, 20), coreMat);
+      p.rotation.z = Math.PI / 2; p.position.set(-.24, y, 0); scene.add(p);
+      const curve = helixCurve({ turns: 6, radius: .25, length: .66, axis: 'x' });
+      const coil = new THREE.Mesh(new THREE.TubeGeometry(curve, 240, .022, 6, false), coilMat);
+      coil.position.set(-.2, y, 0); scene.add(coil);
+      coilPaths.push({ c: curve, p: coil.position.clone() });
+    });
+    const yoke = new THREE.Mesh(new THREE.BoxGeometry(.34, 1.16, .42), coreMat);
+    yoke.position.set(-.84, .96, 0); scene.add(yoke);
+
+    /* armature + hammer, pivoted at the top */
+    const pivot = new THREE.Group(); pivot.position.set(.58, 1.54, 0); scene.add(pivot);
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(.22, 1.34, .56), M(0x6b7a8c, { metalness: .55, roughness: .4 }));
+    bar.position.y = -.67; pivot.add(bar);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 2.62, 12), steel);
+    rod.rotation.z = Math.PI / 2; rod.position.set(-1.31, -1.2, -.18); pivot.add(rod);
+    const hammerBall = new THREE.Mesh(new THREE.SphereGeometry(.16, 20, 14), steel);
+    hammerBall.position.set(-2.62, -1.2, -.18); pivot.add(hammerBall);
+
+    /* frame, spring strip and contact screw */
+    const frame = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, 3.6, 12), steel);
+    frame.position.set(1.14, 0, 0); scene.add(frame);
+    scene.add(tubeFrom([[1.14, 1.98, 0], [.92, 1.82, 0], [.68, 1.62, 0], [.52, 1.54, 0]], .026, 0xb9c6d6));
+
+    const screw = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .28, 12), M(0xd9c9a3, { metalness: .75, roughness: .35 }));
+    screw.rotation.z = Math.PI / 2; screw.position.set(.92, .46, .02); scene.add(screw);
+    const sHead = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .07, 16), M(0xdcbf85, { metalness: .7, roughness: .35 }));
+    sHead.rotation.z = Math.PI / 2; sHead.position.set(1.07, .46, .02); scene.add(sHead);
+
+    /* battery and push */
+    const bat = new THREE.Group(); bat.position.set(2.5, -1.68, .6); scene.add(bat);
+    bat.add(new THREE.Mesh(new THREE.BoxGeometry(1.1, .6, .6), M(0x334155, { metalness: .3, roughness: .5 })));
+    const pos = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .1, 10), M(0xdc2626));
+    pos.position.set(-.35, .35, 0); bat.add(pos);
+    const neg = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .1, 10), M(0x1f2937));
+    neg.position.set(.35, .35, 0); bat.add(neg);
+    const push = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .13, 20), M(C.red, { metalness: .2, roughness: .45 }));
+    push.position.set(0, .44, .1); bat.add(push);
+
+    /* leads */
+    const wireCol = 0x8a6a4a;
+    scene.add(tubeFrom([[2.15, -1.33, .6], [2.9, -1.0, .2], [2.3, -.62, -.15], [1.2, -.52, -.15], [.45, -.15, -.05], [.12, .42, 0]], .024, wireCol));
+    scene.add(tubeFrom([[.1, 1.42, 0], [.08, 1.72, -.35], [.55, 1.88, -.6], [1.12, 1.72, -.6], [1.16, 1.05, -.45], [1.06, .5, -.1]], .024, wireCol));
+    scene.add(tubeFrom([[1.14, -1.7, 0], [1.8, -1.82, -.12], [2.45, -1.6, .3], [2.85, -1.33, .6]], .024, wireCol));
+
+    /* current dots */
+    const dots = dotCloud(12, C.cur, .038); scene.add(dots);
+    dots.userData.dots.forEach((m, i) => {
+      const k = i % 2, j = Math.floor(i / 2);
+      m.position.copy(coilPaths[k].c.getPointAt((j / 6 + k * .13) % 1)).add(coilPaths[k].p);
+    });
+
+    /* strike flash + sound rings */
+    const spark = new THREE.Mesh(new THREE.SphereGeometry(.1, 12, 10), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0 }));
+    spark.position.set(.74, .46, .14); scene.add(spark);
+    const rings = [0, 1, 2].map(() => {
+      const m = new THREE.Mesh(new THREE.TorusGeometry(1, .014, 6, 48), new THREE.MeshBasicMaterial({ color: 0xf3c677, transparent: true, opacity: 0 }));
+      m.position.set(gong.position.x, gong.position.y, -.18); scene.add(m); return m;
+    });
+
+    /* labels */
+    addLabel(scene, 'GONG G', [-3.2, 1.82, 0], { h: .3, color: '#d7a75c' });
+    addLabel(scene, 'ELECTROMAGNET M', [-.55, 1.98, 0], { h: .24, color: '#8b98ab' });
+
+    const PH = [
+      { a: 0, on: true, d: .38, label: 'Contact closed — current flows and the electromagnet pulls the armature.' },
+      { a: -.1, on: true, d: .3, label: 'The electromagnet pulls the armature in; the hammer starts towards the gong.' },
+      { a: -.1, on: false, d: .4, label: 'The armature leaves the screw — the circuit breaks and the hammer strikes.' },
+      { a: 0, on: false, d: .5, label: 'No current, no magnet — the spring snaps the armature back and remakes the contact.' }
+    ];
+    let phase = 0, timer = 0, angle = 0, glow = 0, strike = -1, sparkT = 0, playing = false, cb = null;
+
+    function announce() { if (cb) cb(PH[phase].label); }
+
+    function setPhase(i, snap) {
+      phase = (i + 4) % 4; timer = 0;
+      if (phase === 2) { strike = 0; sparkT = 1; }
+      if (snap) {
+        angle = PH[phase].a;
+        pivot.rotation.z = angle;
+        glow = PH[phase].on ? 1 : 0;
+        coreMat.emissiveIntensity = glow * .8;
+        coilMat.emissiveIntensity = glow * .8;
+        dots.visible = PH[phase].on;
+      }
+      announce();
+    }
+
+    function update(dt, t) {
+      if (playing) {
+        timer += dt;
+        if (timer > PH[phase].d) setPhase(phase + 1);
+      }
+      angle += (PH[phase].a - angle) * Math.min(1, dt * 14);
+      pivot.rotation.z = angle;
+
+      const on = PH[phase].on;
+      glow += ((on ? 1 : 0) - glow) * Math.min(1, dt * 16);
+      coreMat.emissiveIntensity = glow * .8;
+      coilMat.emissiveIntensity = glow * .8;
+      dots.visible = on;
+      if (on) {
+        dots.userData.dots.forEach((m, i) => {
+          const k = i % 2, j = Math.floor(i / 2);
+          const u = ((t * .5) + j / 6 + k * .13) % 1;
+          m.position.copy(coilPaths[k].c.getPointAt(u)).add(coilPaths[k].p);
+        });
+      }
+
+      if (strike >= 0) {
+        strike += dt;
+        const s = Math.max(0, 1 - strike / .7);
+        gong.scale.setScalar(1 + Math.sin(strike * 62) * .03 * s);
+        rings.forEach((m, i) => {
+          const u = strike / .55 + i * .13;
+          m.visible = u < 1;
+          m.scale.setScalar(.9 + u * .9);
+          m.material.opacity = Math.max(0, (1 - u) * .5);
+        });
+        if (strike > .8) {
+          strike = -1;
+          gong.scale.setScalar(1);
+          rings.forEach(m => { m.visible = false; });
+        }
+      }
+
+      sparkT = Math.max(0, sparkT - dt * 7);
+      spark.visible = sparkT > 0;
+      spark.material.opacity = sparkT;
+      spark.scale.setScalar(.7 + (1 - sparkT) * .9);
+    }
+
+    setPhase(0, true);
+
+    return {
+      update,
+      ring: v => { playing = v; setPhase(0, !v); },
+      step: () => { playing = false; setPhase(phase + 1, true); },
+      onPhase: f => { cb = f; announce(); }
+    };
+  };
+}
+
 function sceneMotor() {
   return (scene, camera, controls) => {
     camera.position.set(3.6, 3.8, 9.4);
@@ -3569,6 +3794,13 @@ function bind(el, key, api) {
     const c = byId('btnCore');
     if (c) c.addEventListener('click', () => api.setCore(c.getAttribute('aria-pressed') === 'true'));
   }
+  if (key === 'bell') {
+    window.bellApi = api;
+    const st = byId('bellState');
+    if (st && api.onPhase) api.onPhase(txt => { st.textContent = txt; });
+    const viz = byId('bellViz');
+    if (viz && viz.classList.contains('is-ringing')) api.ring(true);
+  }
   if (key === 'motor') {
     const p = byId('motorPlay'), s = byId('motorStep');
     if (p) p.addEventListener('click', () => api.playOn(p.getAttribute('aria-pressed') === 'true'));
@@ -3586,6 +3818,7 @@ const builders = {
   oersted: sceneOersted(),
   wire: sceneWire(),
   solenoid: sceneSolenoid(),
+  bell: sceneBell(),
   motor: sceneMotor(),
   induction: sceneInduction(),
   generator: sceneGenerator(),
