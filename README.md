@@ -211,7 +211,7 @@ src/
     chapter-12f/
 ```
 
-The build deploys the contents of `dist/`. The ten HTML entries are `index.html`, `chapter-physics-1.html`, `chapter-physics-2.html`, `chapter-1.html`, `chapter-12a.html`, `chapter-12b.html`, `chapter-12c.html`, `chapter-12d.html`, `chapter-12e.html` and `chapter-12f.html`.
+The build deploys the contents of `dist/`. The ten Vite HTML entries are `index.html`, `chapter-physics-1.html`, `chapter-physics-2.html`, `chapter-1.html`, `chapter-12a.html`, `chapter-12b.html`, `chapter-12c.html`, `chapter-12d.html`, `chapter-12e.html` and `chapter-12f.html`. In addition, `public/chapter-physics-10.html` is a standalone static Electro-magnetism notes page copied verbatim into `dist/`.
 
 ## Content and documentation files
 
@@ -269,7 +269,7 @@ Progress is local to the browser. It is not synchronised across devices. Each ch
 
 Before delivery:
 
-1. Run `npm run build` and confirm `dist/` contains all ten HTML files.
+1. Run `npm run build` and confirm `dist/` contains all ten Vite HTML files plus `chapter-physics-10.html`.
 2. Run `npm run test:e2e`.
 3. Run `npm run validate:questions`.
 4. Open `npm run preview` and check all nine chapters, chapter switching, deep links, assessment submission and reset, and mobile layout.

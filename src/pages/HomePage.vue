@@ -23,7 +23,7 @@ const chemistryChapters = chapters.filter((chapter) => chapter.subject !== 'Phys
     <section id="chapters" aria-label="Chapters">
       <div class="chapter-group">
         <p class="subject-heading">Physics</p>
-        <p class="group-note">Force and motion: turning effects, circular motion, work, energy and power.</p>
+        <p class="group-note">Force, motion and electro-magnetism: turning effects, circular motion, work, energy, power and the magnetic effects of current.</p>
         <div class="chapter-grid">
           <ChapterCard
             v-for="chapter in physicsChapters"
@@ -31,6 +31,20 @@ const chemistryChapters = chapters.filter((chapter) => chapter.subject !== 'Phys
             :chapter="chapter"
             :summary="summaries[chapter.id]"
           />
+          <a class="chapter-card" href="./chapter-physics-10.html">
+            <p class="eyebrow">Physics 10</p>
+            <h2>Electro-magnetism</h2>
+            <p>
+              Currents, fields, forces, motors, generators and transformers — 18 sections
+              with interactive 3D scenes, ELI5 explanations, exam prep, flashcards and self-tests.
+            </p>
+            <ul class="chapter-card__meta">
+              <li>18 sections</li>
+              <li>7 interactive 3D scenes</li>
+              <li>Flashcards &amp; self-tests</li>
+            </ul>
+            <p class="chapter-card__progress">Interactive notes</p>
+          </a>
         </div>
       </div>
 
